@@ -18,7 +18,6 @@ REQUIRED = {
     "python39": "python (3.9)",
     "python312": "python (3.12)",
     "python314": "python (3.14)",
-    "codeforge": "CodeForge regression",
     "codeql": "CodeQL",
 }
 
@@ -134,7 +133,6 @@ def collect(repo: str, sha: str, token: str, timeout: int, interval: int) -> dic
                 "generatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                 "checks": summaries,
                 "codeqlUrl": summaries["codeql"]["url"],
-                "codeforgeUrl": summaries["codeforge"]["url"],
             }
         failed = [item for item in summaries.values() if item["status"] == "FAIL"]
         if failed:

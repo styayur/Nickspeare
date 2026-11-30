@@ -76,7 +76,7 @@ npm run package:extension
 
 `artifacts/extension-acceptance.json` records the exact commit, test counts, core coverage, browser compatibility, security audit, licence gate, quality score and release readiness. The score is project-generated acceptance evidence, not third-party certification.
 
-GitHub Actions are referenced by reviewed full commit SHAs. React fixtures, Python development tools and the CodeForge CLI are pinned; the production extension still has zero runtime npm dependencies. The tag release workflow waits for exact-commit build, browser, Python, CodeQL and CodeForge check evidence before it publishes the pre-release.
+GitHub Actions are referenced by reviewed full commit SHAs. React fixtures and Python development tools are pinned; the production extension still has zero runtime npm dependencies. The tag release workflow waits for exact-commit build, browser, Python and CodeQL check evidence before it publishes the pre-release.
 
 ## Known limitations
 

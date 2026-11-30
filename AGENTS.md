@@ -32,7 +32,6 @@ python -m pytest -q
 
 Browser extension work also requires the real Chromium/Edge suite and the fail-closed audit/package checks documented in `docs/EXTENSION.md`. Authoritative CI entrypoints:
 - `.github/workflows/ci.yml` — Verify
-- `.github/workflows/codeforge-regression.yml` — CodeForge regression
 - `.github/workflows/release.yml` — Release Python package
 
 Platform-specific, real-device, signing, paid-provider and Windows-native tests must run on their appropriate runners. A Linux Codespace result is not evidence for those tests.
@@ -42,3 +41,7 @@ Platform-specific, real-device, signing, paid-provider and Windows-native tests 
 - Do not force-push, bypass rulesets, overwrite existing releases/tags/signatures or delete audit evidence.
 - Major dependency and public-contract changes require compatibility evidence and an explicit maintainer decision.
 - Use the portfolio evidence gate for PR risk classification and exact-head verification.
+
+## Retired CodeForge integration
+
+CodeForge integration is retired across active repositories. Do not add CodeForge PR, main-branch or release checks, required statuses, or automation dependencies. Preserve native CI, tests, security checks, branch protection and release verification. Historical evidence and the CodeForge Engine product remain available.
