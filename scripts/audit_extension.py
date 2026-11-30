@@ -152,9 +152,6 @@ def audit(root: Path) -> dict:
     dev_dependencies = ((pyproject.get("project") or {}).get("optional-dependencies") or {}).get("dev") or []
     python_dev_pinned = bool(dev_dependencies) and all("==" in item for item in dev_dependencies)
     check(checks, "pythonDevPins", python_dev_pinned, f"Python development tools are exact-pinned: {dev_dependencies}", blockers)
-    codeforge_workflow = (ROOT / ".github" / "workflows" / "codeforge-regression.yml").read_text(encoding="utf-8")
-    codeforge_rev_pinned = bool(re.search(r"cargo install .*--rev [0-9a-f]{40}", codeforge_workflow))
-    check(checks, "codeforgeToolPin", codeforge_rev_pinned, "CodeForge is installed from a reviewed full commit revision.", blockers)
     inventory = [
         {"path": str(path.relative_to(root)).replace("\\", "/"), "bytes": path.stat().st_size, "sha256": sha256(path)}
         for path in files

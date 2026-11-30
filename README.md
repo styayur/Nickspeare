@@ -124,7 +124,7 @@ npm run package:extension
 python scripts/generate_extension_acceptance.py --help
 ```
 
-The [Verify workflow](.github/workflows/ci.yml) tests Python 3.9/3.12/3.14, the Pages browser, and the packed extension on Ubuntu Chromium. [CodeForge regression](.github/workflows/codeforge-regression.yml) is a separate development gate. These checks do not certify every browser or operating system; GitHub Pages serves `main:/docs`.
+The [Verify workflow](.github/workflows/ci.yml) tests Python 3.9/3.12/3.14, the Pages browser, and the packed extension on Ubuntu Chromium. These checks do not certify every browser or operating system; GitHub Pages serves `main:/docs`.
 
 ## Known Limitations
 

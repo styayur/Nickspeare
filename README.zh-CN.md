@@ -122,7 +122,7 @@ npm run package:extension
 python scripts/generate_extension_acceptance.py --help
 ```
 
-[Verify 工作流](.github/workflows/ci.yml)检查 Python 3.9/3.12/3.14、网页回归与 Ubuntu Chromium 扩展加载。[CodeForge regression](.github/workflows/codeforge-regression.yml)是独立开发门禁。这些检查不代表认证所有浏览器与操作系统。
+[Verify 工作流](.github/workflows/ci.yml)检查 Python 3.9/3.12/3.14、网页回归与 Ubuntu Chromium 扩展加载。这些检查不代表认证所有浏览器与操作系统。
 
 ## 已知限制
 

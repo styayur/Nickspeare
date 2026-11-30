@@ -118,6 +118,23 @@ class ExtensionReleaseTests(unittest.TestCase):
         self.assertIn("extension-acceptance.json", workflow)
         self.assertNotIn("permissions: write-all", workflow)
 
+    def test_release_checks_require_native_evidence_without_retired_scanner(self):
+        names = ("build", "browser", "python (3.9)", "python (3.12)", "python (3.14)", "CodeQL")
+        complete = {name: {
+            "name": name, "status": "completed", "conclusion": "success",
+            "app": {"slug": "github-actions"},
+        } for name in names}
+        summaries, pending = collect_exact_checks.summarize_required(complete)
+        self.assertEqual(pending, [])
+        self.assertTrue(all(item["status"] == "PASS" for item in summaries.values()))
+        for name in names:
+            with self.subTest(missing=name):
+                incomplete = {key: value for key, value in complete.items() if key != name}
+                self.assertTrue(collect_exact_checks.summarize_required(incomplete)[1])
+            with self.subTest(failed=name):
+                failed = {**complete, name: {**complete[name], "conclusion": "failure"}}
+                self.assertTrue(collect_exact_checks.summarize_required(failed)[1])
+
 
 if __name__ == "__main__":
     unittest.main()

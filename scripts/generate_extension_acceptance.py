@@ -140,9 +140,7 @@ def apply_exact_checks(args) -> None:
     checks = exact.get("checks") or {}
     args.ci_status = "PASS" if exact.get("status") == "PASS" else "FAIL"
     args.codeql_status = (checks.get("codeql") or {}).get("status", "NOT_RUN")
-    args.codeforge_status = (checks.get("codeforge") or {}).get("status", "NOT_RUN")
     args.codeql_url = exact.get("codeqlUrl") or args.codeql_url
-    args.codeforge_url = exact.get("codeforgeUrl") or args.codeforge_url
 
 
 def generate(args) -> dict:
@@ -187,7 +185,7 @@ def generate(args) -> dict:
         blockers.append("Extension security audit did not pass")
     if package.get("status") != "PASS":
         blockers.append("Extension packaging verification did not pass")
-    for key, value in (("ci", args.ci_status), ("codeql", args.codeql_status), ("codeforge", args.codeforge_status)):
+    for key, value in (("ci", args.ci_status), ("codeql", args.codeql_status)):
         if value != "PASS":
             blockers.append(f"Exact-commit {key} evidence is {value}")
     if args.governance_status != "PASS":
@@ -207,7 +205,7 @@ def generate(args) -> dict:
         blockers.append("Release build provenance commit does not match the acceptance commit")
 
     audit_checks = audit.get("checks") or {}
-    for required in ("permissionsMinimal", "noHostPermissions", "noEval", "noRemoteScript", "noEmbeddedSecrets", "workflowPinning", "noRuntimeDependencies", "pythonDevPins", "codeforgeToolPin", "corpusRights", "licenseFiles", "sourceOffer"):
+    for required in ("permissionsMinimal", "noHostPermissions", "noEval", "noRemoteScript", "noEmbeddedSecrets", "workflowPinning", "noRuntimeDependencies", "pythonDevPins", "corpusRights", "licenseFiles", "sourceOffer"):
         if (audit_checks.get(required) or {}).get("status") != "PASS":
             blockers.append(f"Security/license hard gate {required} is not PASS")
 
@@ -237,7 +235,7 @@ def generate(args) -> dict:
     quality_score = round(sum(item["earned"] for item in dimensions.values()), 2)
     release_ready = not blockers and commit and chromium.get("status") == "PASS" and archive_ok and provenance_clean and provenance_matches and args.governance_status == "PASS"
     overall = "PASS" if release_ready else ("FAIL" if any("failed" in blocker.lower() or "does not match" in blocker.lower() for blocker in blockers) else "BLOCKED")
-    security_status = "PASS" if all((audit_checks.get(name) or {}).get("status") == "PASS" for name in ("permissionsMinimal", "noHostPermissions", "noEval", "noRemoteScript", "noEmbeddedSecrets", "workflowPinning", "noRuntimeDependencies", "pythonDevPins", "codeforgeToolPin")) and args.codeql_status == "PASS" and args.codeforge_status == "PASS" else "FAIL"
+    security_status = "PASS" if all((audit_checks.get(name) or {}).get("status") == "PASS" for name in ("permissionsMinimal", "noHostPermissions", "noEval", "noRemoteScript", "noEmbeddedSecrets", "workflowPinning", "noRuntimeDependencies", "pythonDevPins")) and args.codeql_status == "PASS" else "FAIL"
     license_status = "PASS" if all((audit_checks.get(name) or {}).get("status") == "PASS" for name in ("licenseFiles", "corpusRights", "sourceOffer")) else "FAIL"
 
     return {
@@ -267,7 +265,6 @@ def generate(args) -> dict:
             "audit": audit,
             "external": {
                 "codeql": {"status": args.codeql_status, "url": args.codeql_url or None},
-                "codeforge": {"status": args.codeforge_status, "url": args.codeforge_url or None},
                 "governance": {"status": args.governance_status, "url": args.governance_url or None},
             },
         },
@@ -320,9 +317,7 @@ def main() -> int:
     parser.add_argument("--output", type=Path, default=ROOT / "artifacts" / "extension-acceptance.json")
     parser.add_argument("--ci-status", choices=["PASS", "FAIL", "NOT_RUN"], default="NOT_RUN")
     parser.add_argument("--codeql-status", choices=["PASS", "FAIL", "NOT_RUN"], default="NOT_RUN")
-    parser.add_argument("--codeforge-status", choices=["PASS", "FAIL", "NOT_RUN"], default="NOT_RUN")
     parser.add_argument("--codeql-url", default="")
-    parser.add_argument("--codeforge-url", default="")
     parser.add_argument("--governance-status", choices=["PASS", "FAIL", "BLOCKED", "NOT_RUN"], default="NOT_RUN")
     parser.add_argument("--governance-url", default="")
     args = parser.parse_args()
