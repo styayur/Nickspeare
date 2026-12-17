@@ -21,6 +21,20 @@ Evidence attests the ingredients, not the invented name. The scoring and editori
 
 ## Installation / Quick Start
 
+### Web composing room
+
+Open the [live demo](https://styayur.github.io/Nickspeare/) and choose **FORGE NAME**. Inspect the paper trail and formation steps before copying a name or exporting its record. To serve the same static UI locally:
+
+```sh
+git clone https://github.com/styayur/Nickspeare.git
+cd Nickspeare
+python -m http.server 8765 --directory docs
+```
+
+Open `http://localhost:8765`. The packaged atlas is included, so a corpus download is not needed for ordinary generation.
+
+The web app keeps current results in memory, without a saved-history store. Export JSON to keep a record; replay links expose the rule, style, suffix, seed, affinity and selected impression in their URL. They are not private backups. Exported JSON is a record, not an importable project file; replay is tied to the browser engine/version.
+
 ### Browser extension (Chromium and Edge)
 
 Download the ZIP asset from the [extension pre-release](https://github.com/styayur/Nickspeare/releases/tag/extension-v0.1.0-alpha.2), then extract it. The folder must contain `manifest.json` at its root.
@@ -40,20 +54,6 @@ npm run build:extension
 ```
 
 Load `dist/extension` as the unpacked extension. Android browsers, Firefox and browser stores are not distributed in this release.
-
-### Web composing room
-
-Open the [live demo](https://styayur.github.io/Nickspeare/) and choose **FORGE NAME**. Inspect the paper trail and formation steps before copying a name or exporting its record. To serve the same static UI locally:
-
-```sh
-git clone https://github.com/styayur/Nickspeare.git
-cd Nickspeare
-python -m http.server 8765 --directory docs
-```
-
-Open `http://localhost:8765`. The packaged atlas is included, so a corpus download is not needed for ordinary generation.
-
-The web app keeps current results in memory, without a saved-history store. Export JSON to keep a record; replay links expose the rule, style, suffix, seed, affinity and selected impression in their URL. They are not private backups. Exported JSON is a record, not an importable project file; replay is tied to the browser engine/version.
 
 ### Python from source
 
@@ -87,44 +87,7 @@ python -m pip install ./nickspeare-1.0.0-py3-none-any.whl
 
 Corpus rebuilding and optional R/RStudio analysis are covered in [Development](docs/DEVELOPMENT.md).
 
-## Testing / CI / Platform Support
-
-[![Verify](https://github.com/styayur/Nickspeare/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/styayur/Nickspeare/actions/workflows/ci.yml)
-
-From the repository root, use Python 3.9+ and Node.js 22 (CI; the manifest allows Node 20+):
-
-```sh
-python -m pip install -e '.[dev]'
-python -m unittest discover -s tests -v
-npm ci
-npm test
-npm run test:coverage
-python -m build
-```
-
-Extension integration tests load the built Manifest V3 package in a real Chromium profile and run popup, offline generation, clipboard, preferences, field detection, non-empty protection, React controlled-input, permission-denial and restricted-page checks. The test-only build grants loopback host access solely to exercise insertion against local fixtures; the release build has no host permissions.
-
-```sh
-python -m pip install playwright
-python -m playwright install chromium
-npm run test:extension
-```
-
-On Linux, run the extension test under `xvfb-run -a` because extension loading requires a headed Chromium session. On Windows, the same suite can be run with actual Edge:
-
-```sh
-python scripts/test_extension.py --browser msedge
-```
-
-Release evidence commands:
-
-```sh
-npm run audit:extension
-npm run package:extension
-python scripts/generate_extension_acceptance.py --help
-```
-
-The [Verify workflow](.github/workflows/ci.yml) tests Python 3.9/3.12/3.14, the Pages browser, and the packed extension on Ubuntu Chromium. These checks do not certify every browser or operating system; GitHub Pages serves `main:/docs`.
+[Test the extension](docs/EXTENSION.md#verification) · [Development](docs/DEVELOPMENT.md)
 
 ## Known Limitations
 
@@ -134,10 +97,6 @@ The [Verify workflow](.github/workflows/ci.yml) tests Python 3.9/3.12/3.14, the 
 - Browser v0.1 does not inspect iframes or closed shadow roots, does not display automatic in-page suggestions, and does not check username availability with a remote service.
 - The extension targets Chromium and Edge. Firefox is retained as a future compatibility goal, not a v0.1 release target. Store submission is not part of this pre-release.
 - R is optional analysis tooling; its exploratory output is not the published evidence atlas. Sustained independent acceptance has not been audited.
-
-## Roadmap
-
-Current source provides generation, per-name provenance, an offline extension and reviewed release evidence. Next work is an audited corpus extension, clearer evidence views and optional user-authorized in-page suggestions. See the [corpus acceptance workflow](docs/corpus-extension.md). Ungrounded generation and commercial name services are not planned.
 
 ## Contributing
 
