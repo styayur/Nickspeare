@@ -45,3 +45,7 @@ Platform-specific, real-device, signing, paid-provider and Windows-native tests 
 ## Retired CodeForge integration
 
 CodeForge integration is retired across active repositories. Do not add CodeForge PR, main-branch or release checks, required statuses, or automation dependencies. Preserve native CI, tests, security checks, branch protection and release verification. Historical evidence and the CodeForge Engine product remain available.
+
+## Documentation
+
+Update existing guides first. Verify examples against the implementation and distinguish released features from development work. Keep key facts aligned across README translations. Link to the canonical design and change history. Keep temporary reports, agent handoffs and historical checklists out of READMEs.

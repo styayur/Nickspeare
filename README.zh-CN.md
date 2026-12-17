@@ -21,6 +21,20 @@
 
 ## 安装 / 快速开始
 
+### 网页创作界面
+
+打开[在线演示](https://styayur.github.io/Nickspeare/)，点击 **FORGE NAME**；复制昵称或导出记录前，可查看来源与构词步骤。要本地运行：
+
+```sh
+git clone https://github.com/styayur/Nickspeare.git
+cd Nickspeare
+python -m http.server 8765 --directory docs
+```
+
+打开 `http://localhost:8765`。Python 只提供文件服务，昵称生成发生在浏览器内。仓库已包含证据索引，日常生成无需下载完整语料。
+
+网页仅在内存中保留当前结果。需要留存时请导出 JSON；重放链接会在 URL 中暴露规则、样式、后缀、种子、倾向值与所选候选编号，不是私有备份。重放依赖浏览器引擎与版本。
+
 ### 浏览器扩展（Chromium 与 Edge）
 
 从[扩展预发布](https://github.com/styayur/Nickspeare/releases/tag/extension-v0.1.0-alpha.2)下载 ZIP 并解压；文件夹根目录应直接包含 `manifest.json`。
@@ -40,20 +54,6 @@ npm run build:extension
 ```
 
 在浏览器中加载 `dist/extension`。本版本不发布 Firefox、移动浏览器或应用商店版本。
-
-### 网页创作界面
-
-打开[在线演示](https://styayur.github.io/Nickspeare/)，点击 **FORGE NAME**；复制昵称或导出记录前，可查看来源与构词步骤。要本地运行：
-
-```sh
-git clone https://github.com/styayur/Nickspeare.git
-cd Nickspeare
-python -m http.server 8765 --directory docs
-```
-
-打开 `http://localhost:8765`。Python 只提供文件服务，昵称生成发生在浏览器内。仓库已包含证据索引，日常生成无需下载完整语料。
-
-网页仅在内存中保留当前结果。需要留存时请导出 JSON；重放链接会在 URL 中暴露规则、样式、后缀、种子、倾向值与所选候选编号，不是私有备份。重放依赖浏览器引擎与版本。
 
 ### 从源码安装 Python 包
 
@@ -85,44 +85,7 @@ print(name.as_dict()["provenance"])
 python -m pip install ./nickspeare-1.0.0-py3-none-any.whl
 ```
 
-## 测试 / CI / 平台支持
-
-[![Verify](https://github.com/styayur/Nickspeare/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/styayur/Nickspeare/actions/workflows/ci.yml)
-
-在仓库根目录使用 Python 3.9 及以上、Node.js 22：
-
-```sh
-python -m pip install -e '.[dev]'
-python -m unittest discover -s tests -v
-npm ci
-npm test
-npm run test:coverage
-python -m build
-```
-
-扩展集成测试会在真实 Chromium 配置中加载 Manifest V3 构建，并检查 Popup、离线生成、剪贴板、偏好、字段识别、非空保护、React 受控输入、权限拒绝与受限页面。测试专用构建仅为本地回环地址授予主机权限；正式构建没有主机权限。
-
-```sh
-python -m pip install playwright
-python -m playwright install chromium
-npm run test:extension
-```
-
-Linux 上需用 `xvfb-run -a` 运行有界面的 Chromium。Windows 可使用实际 Edge：
-
-```sh
-python scripts/test_extension.py --browser msedge
-```
-
-发布证据命令：
-
-```sh
-npm run audit:extension
-npm run package:extension
-python scripts/generate_extension_acceptance.py --help
-```
-
-[Verify 工作流](.github/workflows/ci.yml)检查 Python 3.9/3.12/3.14、网页回归与 Ubuntu Chromium 扩展加载。这些检查不代表认证所有浏览器与操作系统。
+[扩展验证](docs/EXTENSION.md#verification) · [开发指南](docs/DEVELOPMENT.md)
 
 ## 已知限制
 
@@ -132,10 +95,6 @@ python scripts/generate_extension_acceptance.py --help
 - 浏览器扩展 v0.1 不访问 iframe 或 closed shadow root，不显示自动页内建议，也不向远程服务检查用户名是否可用。
 - 扩展以 Chromium 和 Edge 为目标；Firefox 是未来兼容目标，不是 v0.1 发布目标。本预发布不包含商店提交。
 - R 是可选分析工具，其探索性输出不是正式证据索引。持续性的独立用户验收尚未完成。
-
-## 路线图
-
-当前已有昵称生成、逐项来源追溯、离线扩展与可复核发布证据。下一步是经过审核的语料扩充、更清晰的证据展示和可选的用户授权页内建议。参阅[语料验收流程](docs/corpus-extension.md)。不计划提供缺乏依据的生成或商业命名服务。
 
 ## 贡献
 
