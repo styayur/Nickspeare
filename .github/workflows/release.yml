@@ -20,6 +20,11 @@ jobs:
     env:
       VERSION: ${{ inputs.version || github.ref_name }}
     steps:
+      - name: Bind manual builds to the selected tag
+        shell: bash
+        env:
+          INPUT_TAG: ${{ inputs.version || github.ref_name }}
+        run: test "$GITHUB_REF" = "refs/tags/$INPUT_TAG"
       - name: Validate tag before checkout
         run: |
           [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
@@ -48,6 +53,12 @@ jobs:
           cd dist
           sha256sum * > ../SHA256SUMS.txt
           mv ../SHA256SUMS.txt .
+      - uses: styayur/portfolio-governance/actions/build-receipt@78607e42d125af76dce2f88b5925d9794cb28e0a
+        with:
+          directory: dist
+          inputs: |
+            pyproject.toml
+            LICENSE
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: release-bundle
@@ -55,11 +66,36 @@ jobs:
           if-no-files-found: error
           retention-days: 2
 
-  publish:
+  provenance:
     needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: release-bundle
+          path: dist
+      - uses: styayur/portfolio-governance/actions/release-trust@78607e42d125af76dce2f88b5925d9794cb28e0a
+        with:
+          phase: candidate
+          directory: dist
+          checksums: SHA256SUMS.txt
+          workflow: release.yml
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: dist/*
+          create-storage-record: false
+
+  publish:
+    needs: [release, provenance]
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      attestations: read
     steps:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
@@ -67,9 +103,25 @@ jobs:
           path: dist
       - working-directory: dist
         run: sha256sum -c SHA256SUMS.txt
+      - uses: styayur/portfolio-governance/actions/release-trust@78607e42d125af76dce2f88b5925d9794cb28e0a
+        with:
+          phase: preflight
+          directory: dist
+          checksums: SHA256SUMS.txt
+          workflow: release.yml
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Publish a new Python release
         env:
           GH_REPO: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ inputs.version || github.ref_name }}
         run: gh release create "$VERSION" dist/* --verify-tag --generate-notes
+      - uses: styayur/portfolio-governance/actions/release-trust@78607e42d125af76dce2f88b5925d9794cb28e0a
+        with:
+          phase: published
+          directory: dist
+          checksums: SHA256SUMS.txt
+          workflow: release.yml
+        env:
+          GH_TOKEN: ${{ github.token }}
