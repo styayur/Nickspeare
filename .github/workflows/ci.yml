@@ -12,7 +12,7 @@ permissions:
   contents: read
 jobs:
   screenshots:
-    name: Pillow 13 real Edge screenshots
+    name: Real Edge screenshots (Canvas)
     runs-on: windows-latest
     timeout-minutes: 15
     steps:
@@ -27,12 +27,12 @@ jobs:
       - run: npm ci
       - run: python -m pip install -e ".[dev]"
       - run: npm run build:extension:test
-      - run: python scripts/capture_edge_store_screenshots.py --output-dir artifacts/pillow13-screenshots
+      - run: python scripts/capture_edge_store_screenshots.py --output-dir artifacts/canvas-screenshots
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:
-          name: pillow13-real-edge-screenshots
-          path: artifacts/pillow13-screenshots
+          name: canvas-real-edge-screenshots
+          path: artifacts/canvas-screenshots
           if-no-files-found: error
   python:
     # Keep the Python compatibility matrix on an image with reliable 3.9 tooling.
