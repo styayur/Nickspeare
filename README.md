@@ -1,6 +1,6 @@
 # Nickspeare
 
-A Shakespearean nickname generator with source-linked provenance, a browser composing room and an offline-first browser extension.
+Invent a nickname from Shakespeare’s words in the browser. Follow the source links to see who spoke each word and where it appears in the play. You can also try the offline-first extension.
 
 [简体中文](README.zh-CN.md) · [Live demo](https://styayur.github.io/Nickspeare/) · [Python v1.0.0](https://github.com/styayur/Nickspeare/releases/tag/v1.0.0) · [Extension pre-release](https://github.com/styayur/Nickspeare/releases/tag/extension-v0.1.0-alpha.2)
 
