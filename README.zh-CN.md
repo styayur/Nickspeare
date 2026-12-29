@@ -1,6 +1,6 @@
 # Nickspeare
 
-带有来源追溯记录、浏览器创作界面和离线优先浏览器扩展的莎士比亚风格昵称生成器。
+从莎士比亚剧中的词语拼出一个昵称。点开词源，看看是谁在剧中的哪一处说了这个词。可以在网页上试写，也可以试用支持离线使用的浏览器扩展。
 
 [English](README.md) · [在线演示](https://styayur.github.io/Nickspeare/) · [Python v1.0.0](https://github.com/styayur/Nickspeare/releases/tag/v1.0.0) · [浏览器扩展预发布](https://github.com/styayur/Nickspeare/releases/tag/extension-v0.1.0-alpha.2)
 
