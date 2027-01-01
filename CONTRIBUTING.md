@@ -10,7 +10,7 @@ python -m build
 ```
 
 For browser checks, install Chromium with `python -m playwright install chromium`,
-serve `docs` with `python -m http.server 8765 --directory docs`, and run
+serve `docs` with `python -m http.server 8765 --bind 127.0.0.1 --directory docs`, and run
 `python scripts/check_browser.py` in a second terminal.
 
 For source changes, first fetch the corpus with `python -m nickspeare data`.

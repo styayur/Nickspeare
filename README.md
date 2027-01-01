@@ -28,16 +28,16 @@ Open the [live demo](https://styayur.github.io/Nickspeare/) and choose **FORGE N
 ```sh
 git clone https://github.com/styayur/Nickspeare.git
 cd Nickspeare
-python -m http.server 8765 --directory docs
+python -m http.server 8765 --bind 127.0.0.1 --directory docs
 ```
 
-Open `http://localhost:8765`. The packaged atlas is included, so a corpus download is not needed for ordinary generation.
+Open `http://127.0.0.1:8765`. The packaged atlas is included, so a corpus download is not needed for ordinary generation.
 
 The web app keeps current results in memory, without a saved-history store. Export JSON to keep a record; replay links expose the rule, style, suffix, seed, affinity and selected impression in their URL. They are not private backups. Exported JSON is a record, not an importable project file; replay is tied to the browser engine/version.
 
 ### Browser extension (Chromium and Edge)
 
-Download the ZIP asset from the [extension pre-release](https://github.com/styayur/Nickspeare/releases/tag/extension-v0.1.0-alpha.2), then extract it. The folder must contain `manifest.json` at its root.
+Download `nickspeare-extension-chromium-v0.1.0-alpha.2.zip` from the [extension pre-release](https://github.com/styayur/Nickspeare/releases/tag/extension-v0.1.0-alpha.2), then extract it. The folder must contain `manifest.json` at its root.
 
 1. Open `chrome://extensions` in Chrome/Chromium or `edge://extensions` in Microsoft Edge.
 2. Enable **Developer mode**.

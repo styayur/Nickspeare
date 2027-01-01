@@ -28,16 +28,16 @@
 ```sh
 git clone https://github.com/styayur/Nickspeare.git
 cd Nickspeare
-python -m http.server 8765 --directory docs
+python -m http.server 8765 --bind 127.0.0.1 --directory docs
 ```
 
-打开 `http://localhost:8765`。Python 只提供文件服务，昵称生成发生在浏览器内。仓库已包含证据索引，日常生成无需下载完整语料。
+打开 `http://127.0.0.1:8765`。Python 只提供文件服务，昵称生成发生在浏览器内。仓库已包含证据索引，日常生成无需下载完整语料。
 
-网页仅在内存中保留当前结果。需要留存时请导出 JSON；重放链接会在 URL 中暴露规则、样式、后缀、种子、倾向值与所选候选编号，不是私有备份。重放依赖浏览器引擎与版本。
+网页只在内存中保留当前结果。导出的 JSON 供查阅，无法作为项目重新导入。重放链接会在网址中显示规则、样式、后缀、种子、倾向值和所选候选编号。分享前请核对这些内容。重放依赖浏览器引擎与版本。
 
 ### 浏览器扩展（Chromium 与 Edge）
 
-从[扩展预发布](https://github.com/styayur/Nickspeare/releases/tag/extension-v0.1.0-alpha.2)下载 ZIP 并解压；文件夹根目录应直接包含 `manifest.json`。
+从[扩展预发布](https://github.com/styayur/Nickspeare/releases/tag/extension-v0.1.0-alpha.2)下载 `nickspeare-extension-chromium-v0.1.0-alpha.2.zip` 并解压。文件夹根目录应直接包含 `manifest.json`。
 
 1. 在 Chrome/Chromium 打开 `chrome://extensions`，或在 Microsoft Edge 打开 `edge://extensions`。
 2. 启用**开发者模式**。
