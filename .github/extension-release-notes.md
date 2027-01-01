@@ -71,4 +71,4 @@ Next work includes a reviewed corpus extension, clearer evidence views, optional
 
 Nickspeare 浏览器扩展 v0.1.0-alpha.2 是面向 Chromium 与 Microsoft Edge 的离线优先预发布版本。它可在本地生成带来源解释的用户名，支持长度、大小写、数字、下划线和保留词等规则，并可在用户明确选择字段后填入当前页面。扩展不会填写密码、邮箱、OTP 或支付类字段，不会覆盖非空文本（除非用户明确点击替换），也不会自动提交表单。
 
-正式构建只申请 `activeTab`、`scripting` 和 `storage`，没有永久站点权限，不收集页面内容、账户信息或浏览历史，也不连接远程生成服务。Chrome/Chromium 与 Edge 已通过真实浏览器验收；Firefox、iframe、closed shadow root、页内自动建议和商店提交不在本版本范围内。代码采用 AGPL-3.0-or-later；Folger 衍生语料仍受 CC BY-NC 3.0 的署名与非商业限制约束。
+正式构建只申请 `activeTab`、`scripting` 和 `storage`，没有永久站点权限，不收集页面内容、账户信息或浏览历史，也不连接远程生成服务。Chromium 与 Microsoft Edge 已通过真实浏览器验收。Google Chrome 品牌版限制通过命令行加载未打包扩展，因此未执行这项自动化测试。仍可在开发者模式下手动加载解压后的扩展。Firefox、iframe、closed shadow root、页内自动建议和商店提交不在本版本范围内。代码采用 AGPL-3.0-or-later；Folger 衍生语料仍受 CC BY-NC 3.0 的署名与非商业限制约束。
