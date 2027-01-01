@@ -6,7 +6,13 @@ Nickspeare for Chromium and Microsoft Edge is a Manifest V3 popup that composes 
 
 Download `nickspeare-extension-chromium-v0.1.0-alpha.2.zip` from the GitHub pre-release, extract it, open `chrome://extensions` or `edge://extensions`, enable Developer mode, and load the extracted folder as an unpacked extension. `manifest.json` must be at the folder root.
 
-To build locally:
+The published ZIP identifies itself as `0.1.0-alpha.2` in the manifest, despite
+the popup label “α 0.2”. In that ZIP, use a date other than **Coronation 1413**
+and open `licenses/DATA_SOURCES.md` from the extracted folder. The current source
+corrects the label, the date lookup and the **Data rights** link. These changes
+are not in the published ZIP.
+
+To build locally with Node.js 20+ from the repository root:
 
 ```sh
 npm ci
@@ -27,7 +33,7 @@ The release manifest requests only:
 
 There are no permanent or optional host permissions in v0.1. The extension does not declare content scripts that run automatically. Page access is requested by an explicit **Use on page** action after opening the popup. The full public policy is at [Nickspeare Browser Extension Privacy Policy](https://styayur.github.io/Nickspeare/privacy-policy.html).
 
-Generated names, selected candidates and page field descriptors remain in memory. Preferences are the only persisted data. The extension has no account, telemetry, analytics, advertising, remote generation API or cloud sync. It does not read or transmit passwords, OTPs, payment data, cookies, tokens, account data or browsing history.
+The popup keeps its candidates and field descriptions in memory. A copied name can remain on the clipboard, and a website can read the name as soon as you fill a field. Preferences are the only persisted data. The extension has no account, telemetry, analytics, advertising, remote generation API or cloud sync. It does not read or transmit passwords, OTPs, payment data, cookies, tokens, account data or browsing history.
 
 ## Generation
 
@@ -40,7 +46,7 @@ The popup imports the shared browser engine and applies an independent username 
 - reserved words, forbidden prefixes and forbidden suffixes;
 - seed replay and duplicate removal.
 
-Invalid candidates are rejected and regenerated. Names are never truncated merely to satisfy a constraint. Username availability is not checked against any website or remote service.
+The popup requests four to six names. Strict constraints can yield fewer, including none. Invalid candidates are rejected and regenerated. Names are never truncated merely to satisfy a constraint. Username availability is not checked against any website or remote service.
 
 ## Field bridge
 
@@ -92,4 +98,6 @@ Extension code is AGPL-3.0-or-later. Folger-derived evidence remains subject to 
 
 ## 中文摘要
 
-扩展仅使用 `activeTab`、`scripting` 和 `storage`，普通生成与复制完全本地运行。页面访问由用户点击扩展后按需触发；不访问 iframe，不读取或填写密码、邮箱、OTP、支付字段，不自动提交表单，也不检查用户名是否被网站占用。正式发布目标是 Chromium 与 Edge；Firefox、页内自动建议和商店提交不在 v0.1 范围内。代码采用 AGPL-3.0-or-later，Folger 衍生语料仍受 CC BY-NC 3.0 的非商业与署名条件约束。
+已发布的 alpha.2 压缩包中，请避开 **Coronation 1413**，直接在解压目录中打开 `licenses/DATA_SOURCES.md`。当前源码已修正日期选项、数据来源链接和弹窗版本标记。
+
+扩展仅使用 `activeTab`、`scripting` 和 `storage`，普通生成与复制完全本地运行。剪贴板可能保留复制的名字，网站也能立即读取填入的名字。页面访问由用户点击扩展后按需触发；不访问 iframe，不读取或填写密码、邮箱、OTP、支付字段，不自动提交表单，也不检查用户名是否被网站占用。正式发布目标是 Chromium 与 Edge；Firefox、页内自动建议和商店提交不在 v0.1 范围内。代码采用 AGPL-3.0-or-later，Folger 衍生语料仍受 CC BY-NC 3.0 的非商业与署名条件约束。

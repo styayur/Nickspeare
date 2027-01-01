@@ -1,6 +1,6 @@
 # Nickspeare
 
-Invent a nickname from Shakespeare’s words in the browser. Follow the source links to see who spoke each word and where it appears in the play. You can also try the offline-first extension.
+Invent a nickname from Shakespeare’s words in the browser. For words in the index, follow the source links to explore the speakers and passages. You can also try the offline-first extension.
 
 [简体中文](README.zh-CN.md) · [Live demo](https://styayur.github.io/Nickspeare/) · [Python v1.0.0](https://github.com/styayur/Nickspeare/releases/tag/v1.0.0) · [Extension pre-release](https://github.com/styayur/Nickspeare/releases/tag/extension-v0.1.0-alpha.2)
 
@@ -14,7 +14,7 @@ Invent a nickname from Shakespeare’s words in the browser. Follow the source l
 - The evidence atlas indexes 195 words from *Henry IV, Part 1*, *Henry IV, Part 2* and *Henry V*, with source hashes and XML identifiers.
 - Compare ranked blends and character Markov candidates. Seeded records make runs replayable within one engine/version.
 - The web composing room runs locally without a generation API or key. Inspect the four-stage formation, select alternatives, share replay settings and export JSON.
-- The Manifest V3 extension generates 4–6 usernames locally in a compact popup, applies length and character constraints, remembers local preferences, copies names and can fill a user-selected username field on the active page.
+- The Manifest V3 extension lets you request 4–6 usernames in a popup. Strict filters may yield fewer. It applies length and character constraints, remembers local preferences, copies names and can fill a user-selected username field on the active page.
 - Field insertion excludes password, email, OTP and payment-like fields, protects non-empty text and never submits a form. It does not request permanent host permissions.
 
 Evidence attests the ingredients, not the invented name. The scoring and editorial choices are explained in [Methodology](docs/METHODOLOGY.md).
@@ -37,16 +37,18 @@ The web app keeps current results in memory, without a saved-history store. Expo
 
 ### Browser extension (Chromium and Edge)
 
-Download `nickspeare-extension-chromium-v0.1.0-alpha.2.zip` from the [extension pre-release](https://github.com/styayur/Nickspeare/releases/tag/extension-v0.1.0-alpha.2), then extract it. The folder must contain `manifest.json` at its root.
+Download `nickspeare-extension-chromium-v0.1.0-alpha.2.zip` and `SHA256SUMS` from the [extension pre-release](https://github.com/styayur/Nickspeare/releases/tag/extension-v0.1.0-alpha.2). Compare the ZIP’s SHA-256 digest against the matching entry before extracting it. Stop if they differ. The folder must contain `manifest.json` at its root.
 
 1. Open `chrome://extensions` in Chrome/Chromium or `edge://extensions` in Microsoft Edge.
 2. Enable **Developer mode**.
 3. Choose **Load unpacked** and select the extracted folder.
 4. Open the Nickspeare toolbar popup, forge names, then copy a candidate or choose **Use on page** to select a field explicitly.
 
-The popup works without a page field and without a network connection. It requests `activeTab`, `scripting` and `storage` only: page access occurs after the toolbar action, generation runs from bundled data, and preferences stay in `chrome.storage.local`. No page contents, account data or browsing history are collected or transmitted. See [Extension details](docs/EXTENSION.md) and the [browser extension Privacy Policy](https://styayur.github.io/Nickspeare/privacy-policy.html).
+The popup works without a page field and without a network connection. It requests `activeTab`, `scripting` and `storage` only: page access occurs after the toolbar action, generation runs from bundled data, and preferences stay in `chrome.storage.local`. The extension reads field labels and checks whether a field is empty when you choose **Use on page**. The site can read an inserted name immediately, even before you submit a form. See [Extension details](docs/EXTENSION.md) and the [browser extension Privacy Policy](https://styayur.github.io/Nickspeare/privacy-policy.html).
 
-To build the unpacked extension from source:
+In the published alpha.2 ZIP, **Coronation 1413** can return no names and the **Data rights** link points to the wrong folder. Choose another date and open `licenses/DATA_SOURCES.md` in the extracted folder. The current source fixes both issues.
+
+To build the unpacked extension from a checkout, use Node.js 20+ and npm in the repository root.
 
 ```sh
 npm ci
@@ -94,13 +96,13 @@ Corpus rebuilding and optional R/RStudio analysis are covered in [Development](d
 - Generated names are neologisms, not Shakespeare quotations or historical pronunciation reconstructions. Speaker groups are editorial interpretations, and rare-word associations remain uncertain.
 - Python and browser use different RNGs and transformation rules. Seeds replay within an engine/version, not across engines.
 - The provenance atlas covers three plays and 195 words. Supplemental training corpora do not automatically extend the committed evidence index.
-- Browser v0.1 does not inspect iframes or closed shadow roots, does not display automatic in-page suggestions, and does not check username availability with a remote service.
+- The browser extension v0.1 does not inspect iframes or closed shadow roots, does not display automatic in-page suggestions, and does not check username availability with a remote service.
 - The extension targets Chromium and Edge. Firefox is retained as a future compatibility goal, not a v0.1 release target. Store submission is not part of this pre-release.
 - R is optional analysis tooling; its exploratory output is not the published evidence atlas. Sustained independent acceptance has not been audited.
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) and [Development](docs/DEVELOPMENT.md). Bug reports should include the engine/version, seed, rule, suffix and exported record. Use [Issues](https://github.com/styayur/Nickspeare/issues) for reproducible bugs and [SECURITY.md](SECURITY.md) for vulnerabilities. New corpus evidence needs reviewed hashes and attribution.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and [Development](docs/DEVELOPMENT.md). For generation bugs, include the engine/version, seed, rule and suffix. Remove private details before sharing an exported record. Use [Issues](https://github.com/styayur/Nickspeare/issues) for reproducible bugs and [SECURITY.md](SECURITY.md) for vulnerabilities. New corpus evidence needs reviewed hashes and attribution.
 
 ## License
 

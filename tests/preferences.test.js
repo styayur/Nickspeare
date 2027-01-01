@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { compose } from "../packages/core/engine.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -69,3 +71,12 @@ test("engine options preserve page-compatible option names", () => {
   });
 });
 
+
+test("the saved Coronation preference composes names dated 1413", () => {
+  const atlas = JSON.parse(readFileSync(new URL("../docs/atlas.json", import.meta.url), "utf8"));
+  const preferences = migratePreferences({ ...DEFAULT_PREFERENCES, suffix: "coronation" });
+  const names = compose(atlas, toEngineOptions(preferences));
+  assert.equal(preferences.suffix, "coronation");
+  assert.ok(names.length > 0);
+  assert.ok(names.every(({ variant }) => variant.endsWith("1413")));
+});

@@ -13,7 +13,7 @@ Nickspeare generates invented Shakespearean-style usernames from a bundled evide
 
 ## Data handled locally
 
-- **Preferences:** generation rule, letter case, suffix, candidate count, length limits, reserved words, forbidden prefixes or suffixes, and seed are stored in `chrome.storage.local` under `nickspeare.preferences.v1`.
+- **Preferences:** generation rule, letter case, suffix, candidate count, length limits, reserved words, forbidden prefixes or suffixes, and seed are stored in `chrome.storage.local` under `nickspeare.preferences.v1`. Keep personal or sensitive information out of the word lists.
 - **Temporary field descriptors:** limited metadata such as field type, labels, accessible names, autocomplete hints, visibility, form context and whether a field is empty is read only for the requested page-field chooser and kept in memory.
 - **Generated names:** candidates remain in the popup until replaced or closed; no remote or cloud history is created.
 
@@ -35,7 +35,7 @@ There are no permanent or optional host permissions. No always-on content script
 
 ## Retention and deletion
 
-Preferences remain in the browser profile until the extension is removed or the profile is deleted. To clear them, open `edge://extensions` or `chrome://extensions`, remove Nickspeare, and reinstall if desired. Generated names and temporary field descriptors are not retained after the popup closes.
+Preferences remain in the browser profile until the extension is removed or the profile is deleted. To clear them, open `edge://extensions` or `chrome://extensions`, remove Nickspeare, and reinstall if desired. The popup discards its candidates and field descriptions when it closes. The page bridge keeps references to candidate fields in memory until the next scan or page unload. A copied name may remain on the clipboard. A site can read an inserted name immediately and may process it under its own privacy policy, even if you never submit the form.
 
 ## Sharing and sale
 

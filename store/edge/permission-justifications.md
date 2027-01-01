@@ -10,7 +10,7 @@ Used to inject `content/username-detector.js` on demand into the user-selected a
 
 ## storage
 
-Used to save versioned local preferences under `nickspeare.preferences.v1`. These preferences include generation controls, seed, length limits, reserved words, and allowed character rules. No personal data, page contents, browsing history, cookies, credentials, or account data are stored.
+Used to save versioned local preferences under `nickspeare.preferences.v1`. These preferences include generation controls, seed, length limits, reserved words, and allowed character rules. Only the preferences object is saved. Users should avoid entering personal or sensitive information in its free-text lists. The extension does not persist field descriptions, page contents, browsing history, cookies or account credentials.
 
 ## No host permissions
 
@@ -18,4 +18,4 @@ The production package requests no `host_permissions` or `optional_host_permissi
 
 ## Remote code and data disclosure
 
-The production package loads no remote JavaScript, WebAssembly, stylesheets, or executable content. Generation uses bundled files and the bundled evidence atlas. The extension has no remote generation API and does not send registration-form data or page contents to a server.
+The production package loads no remote JavaScript, WebAssembly, stylesheets, or executable content. Generation uses bundled files and the bundled evidence atlas. The extension has no remote generation API and does not send registration-form data or page contents to a server. A name inserted into a field is visible to the page and its scripts.

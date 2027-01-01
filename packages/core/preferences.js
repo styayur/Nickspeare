@@ -63,7 +63,8 @@ export function toEngineOptions(preferences) {
     seed: normalized.seed,
     rule: normalized.rule,
     style: normalized.caseStyle,
-    suffix: normalized.suffix,
+    // Preserve the saved popup value while using the atlas key for 1413.
+    suffix: normalized.suffix === "coronation" ? "henry_v_crowned" : normalized.suffix,
     ambition: normalized.ambition,
   };
 }
