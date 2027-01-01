@@ -15,6 +15,7 @@ from typing import Optional
 REQUIRED = {
     "build": "build",
     "browser": "browser",
+    "extension": "extension",
     "python39": "python (3.9)",
     "python312": "python (3.12)",
     "python314": "python (3.14)",
@@ -50,10 +51,6 @@ def latest_runs(runs: list[dict]) -> dict[str, dict]:
         if name not in TRACKED_CHECK_NAMES:
             continue
         previous = selected.get(name)
-        current_good = str(run.get("status") or "").upper() == "COMPLETED" and str(run.get("conclusion") or "").upper() == "SUCCESS"
-        previous_good = bool(previous) and str(previous.get("status") or "").upper() == "COMPLETED" and str(previous.get("conclusion") or "").upper() == "SUCCESS"
-        if name == "CodeQL" and previous_good and not current_good:
-            continue
         if previous is None or str(run.get("started_at") or "") >= str(previous.get("started_at") or ""):
             selected[name] = run
     return selected

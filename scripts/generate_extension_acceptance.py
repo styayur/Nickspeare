@@ -17,6 +17,7 @@ REQUIRED_BROWSER_CHECKS = [
     "extensionLoad",
     "manifest",
     "popupGeneration",
+    "coronation",
     "copy",
     "offlineGeneration",
     "preferencePersistence",
@@ -107,7 +108,8 @@ def browser_result(path: Path | None) -> dict:
     status = "PASS" if report.get("status") == "PASS" and not missing_or_failed else ("FAIL" if report else "NOT_RUN")
     user_agent = report.get("userAgent") or ""
     version = None
-    match = re.search(r"(?:Edg|Chrome)/([0-9.]+)", user_agent)
+    token = "Edg" if report.get("browser") == "msedge" else "Chrome"
+    match = re.search(rf"{token}/([0-9.]+)", user_agent)
     if match:
         version = match.group(1)
     return {
@@ -138,7 +140,16 @@ def apply_exact_checks(args) -> None:
         return
     exact = read_json(args.exact_checks)
     checks = exact.get("checks") or {}
-    args.ci_status = "PASS" if exact.get("status") == "PASS" else "FAIL"
+    expected = args.commit or git_commit()
+    bound = bool(expected and exact.get("sha") == expected and exact.get("repo") == "styayur/Nickspeare")
+    args.ci_status = "PASS" if bound and exact.get("status") == "PASS" else "FAIL"
+    # The release relies on the repository's native checks on this commit.
+    extension = checks.get("extension") or {}
+    args.governance_status = "PASS" if (
+        args.ci_status == "PASS" and extension.get("status") == "PASS"
+        and extension.get("source") == "github-actions" and extension.get("url")
+    ) else "FAIL"
+    args.governance_url = extension.get("url")
     args.codeql_status = (checks.get("codeql") or {}).get("status", "NOT_RUN")
     args.codeql_url = exact.get("codeqlUrl") or args.codeql_url
 
@@ -169,10 +180,10 @@ def generate(args) -> dict:
     if manifest_version and manifest.get("version") != manifest_version:
         blockers.append("Package manifestVersion does not match extension/manifest.json version")
 
-    if chromium.get("status") != "PASS":
+    if chromium.get("status") != "PASS" or chromium.get("browser") != "chromium" or not chromium.get("version"):
         blockers.append("Chromium extension acceptance did not pass")
-    if edge.get("status") == "FAIL":
-        blockers.append("Edge compatibility failed")
+    if edge.get("status") != "PASS" or edge.get("browser") != "msedge" or not edge.get("version"):
+        blockers.append("Edge compatibility failed or was not verified")
     if node.get("status") != "PASS":
         blockers.append("Node regression suite failed or was not run")
     if python.get("status") != "PASS":
@@ -228,7 +239,7 @@ def generate(args) -> dict:
         "coreCoverage": dimension(10, coverage_earned, "Node built-in coverage for packages/core"),
         "functionalAcceptance": dimension(20, functional_earned, "Required extension checks in a real Chromium profile"),
         "chromiumCompatibility": dimension(10, chromium_earned, "Chromium MV3 load and runtime checks"),
-        "edgeCompatibility": dimension(10, edge_earned, "Actual Microsoft Edge MV3 checks when available"),
+        "edgeCompatibility": dimension(10, edge_earned, "Actual Microsoft Edge MV3 checks"),
         "accessibility": dimension(10, accessibility_earned, "Keyboard, narrow popup and named-control checks"),
         "releaseHygiene": dimension(10, package_earned, "ZIP structure, licenses, path safety and checksum"),
     }

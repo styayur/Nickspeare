@@ -1,4 +1,4 @@
-# Reviewer notes — Nickspeare v0.1.0-alpha.2
+# Reviewer notes — Nickspeare v0.1.0-alpha.3
 
 ## Test environment
 
@@ -9,7 +9,7 @@
 
 ## Install
 
-1. Extract `nickspeare-extension-chromium-v0.1.0-alpha.2.zip`.
+1. Extract `nickspeare-extension-chromium-v0.1.0-alpha.3.zip`.
 2. Open `edge://extensions`.
 3. Enable **Developer mode**.
 4. Choose **Load unpacked** and select the extracted folder containing `manifest.json`.
@@ -31,7 +31,7 @@
 3. Select **Forge names**.
 4. Confirm that invalid candidates are regenerated rather than truncated. Strict filters can yield fewer names than requested.
 
-In the published ZIP, **Coronation 1413** can return no candidates. Use **Agincourt 1415** to continue the review. The manifest identifies the release despite the popup label “α 0.2”. For attribution, open `licenses/DATA_SOURCES.md` in the extracted folder. The popup link in this ZIP points to the wrong directory.
+With default length limits and **Allow numbers** enabled, select **Coronation 1413** and forge names. Confirm the names end in 1413. Close and reopen the popup to check that the option persists. Check that the badge reads `0.1.0-alpha.3` and that **Data rights** points to the packaged `licenses/DATA_SOURCES.md`.
 
 ## Controlled page insertion test
 

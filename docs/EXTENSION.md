@@ -1,16 +1,20 @@
-# Browser extension v0.1.0-alpha.2
+# Browser extension v0.1.0-alpha.3
 
 Nickspeare for Chromium and Microsoft Edge is a Manifest V3 popup that composes usernames from the bundled evidence atlas. It is an independent pre-release from the Python package and the GitHub Pages app.
 
 ## Install
 
-Download `nickspeare-extension-chromium-v0.1.0-alpha.2.zip` from the GitHub pre-release, extract it, open `chrome://extensions` or `edge://extensions`, enable Developer mode, and load the extracted folder as an unpacked extension. `manifest.json` must be at the folder root.
+Choose the latest published **Browser Extension** entry in [Releases](https://github.com/styayur/Nickspeare/releases).
+Check its ZIP digest against the corresponding `SHA256SUMS` before extracting.
+In `chrome://extensions` or `edge://extensions`, enable Developer mode and
+load the folder that contains `manifest.json`. For alpha.3 the ZIP is
+`nickspeare-extension-chromium-v0.1.0-alpha.3.zip` and the numeric manifest version is `0.1.2`.
 
-The published ZIP identifies itself as `0.1.0-alpha.2` in the manifest, despite
+The older alpha.2 ZIP identifies itself as `0.1.0-alpha.2` in the manifest, despite
 the popup label “α 0.2”. In that ZIP, use a date other than **Coronation 1413**
-and open `licenses/DATA_SOURCES.md` from the extracted folder. The current source
-corrects the label, the date lookup and the **Data rights** link. These changes
-are not in the published ZIP.
+and open `licenses/DATA_SOURCES.md` from the extracted folder. The alpha.3 source
+corrects the label, the date lookup and the **Data rights** link without changing
+the stored date preference or the permission set.
 
 To build locally with Node.js 20+ from the repository root:
 
@@ -82,7 +86,7 @@ npm run package:extension
 
 `artifacts/extension-acceptance.json` records the exact commit, test counts, core coverage, browser compatibility, security audit, licence gate, quality score and release readiness. The score is project-generated acceptance evidence, not third-party certification.
 
-GitHub Actions are referenced by reviewed full commit SHAs. React fixtures and Python development tools are pinned; the production extension still has zero runtime npm dependencies. The tag release workflow waits for exact-commit build, browser, Python and CodeQL check evidence before it publishes the pre-release.
+GitHub Actions are referenced by reviewed full commit SHAs. React fixtures and Python development tools are pinned; the production extension still has zero runtime npm dependencies. The tag release workflow waits for native build, browser, extension, Python and CodeQL checks on the exact commit. It also tests the extracted ZIP in Chromium and Edge, including generation with Coronation 1413. Missing browser evidence blocks publication.
 
 ## Known limitations
 
@@ -98,6 +102,6 @@ Extension code is AGPL-3.0-or-later. Folger-derived evidence remains subject to 
 
 ## 中文摘要
 
-已发布的 alpha.2 压缩包中，请避开 **Coronation 1413**，直接在解压目录中打开 `licenses/DATA_SOURCES.md`。当前源码已修正日期选项、数据来源链接和弹窗版本标记。
+已发布的 alpha.2 压缩包中，请避开 **Coronation 1413**，直接在解压目录中打开 `licenses/DATA_SOURCES.md`。alpha.3 源码（清单版本号 0.1.2）已修正日期选项、数据来源链接和弹窗版本标记，保留原来的日期偏好与权限。
 
 扩展仅使用 `activeTab`、`scripting` 和 `storage`，普通生成与复制完全本地运行。剪贴板可能保留复制的名字，网站也能立即读取填入的名字。页面访问由用户点击扩展后按需触发；不访问 iframe，不读取或填写密码、邮箱、OTP、支付字段，不自动提交表单，也不检查用户名是否被网站占用。正式发布目标是 Chromium 与 Edge；Firefox、页内自动建议和商店提交不在 v0.1 范围内。代码采用 AGPL-3.0-or-later，Folger 衍生语料仍受 CC BY-NC 3.0 的非商业与署名条件约束。

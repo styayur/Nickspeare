@@ -1,5 +1,12 @@
 # Changelog
 
+## Browser Extension 0.1.0-alpha.3
+
+- Map the saved Coronation option to the atlas entry for 1413 without resetting preferences.
+- Open the bundled attribution file from **Data rights** and show the manifest’s release name in the popup.
+- Explain when a site can read a filled name and how long copied names may remain on the clipboard.
+- Use numeric manifest version 0.1.2. Permissions, corpus and Python package version are unchanged.
+
 ## Browser Extension 0.1.0-alpha.2
 
 - Add Manifest V3 locale resources for English and Simplified Chinese store name and description discovery.

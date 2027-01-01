@@ -119,8 +119,8 @@ def check_popup_and_permission_denial(playwright, browser_name: str, base_url: s
 
             manifest = json.loads(extension_root.joinpath("manifest.json").read_text(encoding="utf-8"))
             assert manifest["manifest_version"] == 3
-            assert manifest["version"] == "0.1.1"
-            assert manifest["version_name"] == "0.1.0-alpha.2"
+            assert manifest["version"] == "0.1.2"
+            assert manifest["version_name"] == "0.1.0-alpha.3"
             assert manifest["default_locale"] == "en"
             assert manifest["name"] == "__MSG_extensionName__"
             assert manifest["description"] == "__MSG_extensionDescription__"
@@ -169,6 +169,15 @@ def check_popup_and_permission_denial(playwright, browser_name: str, base_url: s
 
             page.locator("details.advanced summary").click()
             assert page.locator("#rule").is_visible()
+            page.locator("#suffix").select_option("coronation")
+            page.locator("#generate").click()
+            page.wait_for_function("""() => {
+                const names = [...document.querySelectorAll('.candidate-name')];
+                return names.length === 5 && names.every(name => name.textContent.endsWith('1413'));
+            }""", timeout=10_000)
+            saved = page.evaluate("chrome.storage.local.get('nickspeare.preferences.v1')")
+            assert saved["nickspeare.preferences.v1"]["suffix"] == "coronation"
+            mark(report, "coronation", "PASS", "Five names end in 1413 and the stored option is unchanged")
             page.locator("#rule").select_option("quote_splice")
             page.locator("#suffix").select_option("none")
             page.locator("#candidateCount").select_option("4")

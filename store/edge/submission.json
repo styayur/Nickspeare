@@ -3,9 +3,9 @@
   "status": "DRAFT_PREPARED",
   "productName": "Nickspeare — Shakespearean Username Generator",
   "shortName": "Nickspeare",
-  "version": "0.1.0-alpha.2",
-  "manifestVersion": "0.1.1",
-  "tag": "extension-v0.1.0-alpha.2",
+  "version": "0.1.0-alpha.3",
+  "manifestVersion": "0.1.2",
+  "tag": "extension-v0.1.0-alpha.3",
   "category": "Productivity",
   "visibility": "Public",
   "markets": "All supported Microsoft Edge Add-ons markets",
@@ -22,7 +22,7 @@
   "hostPermissions": [],
   "optionalHostPermissions": [],
   "package": {
-    "file": "nickspeare-extension-chromium-v0.1.0-alpha.2.zip",
+    "file": "nickspeare-extension-chromium-v0.1.0-alpha.3.zip",
     "sha256": null,
     "status": "PENDING_FINAL_BUILD"
   },
