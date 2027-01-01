@@ -202,7 +202,7 @@ jobs:
             exit 1
           fi
       - name: Publish GitHub pre-release
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # pinned reviewed release action
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # pinned reviewed release action
         with:
           tag_name: ${{ github.ref_name }}
           name: Nickspeare Browser Extension v0.1.0-alpha.3
