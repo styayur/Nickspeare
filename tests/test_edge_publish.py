@@ -14,9 +14,9 @@ import edge_publish
 
 PRODUCT_ID = "11111111-1111-4111-8111-111111111111"
 CLIENT_ID = "22222222-2222-4222-8222-222222222222"
-TAG = "extension-v0.1.0-alpha.2"
-VERSION = "0.1.0-alpha.2"
-MANIFEST_VERSION = "0.1.1"
+TAG = "extension-v0.1.0-alpha.3"
+VERSION = "0.1.0-alpha.3"
+MANIFEST_VERSION = "0.1.2"
 PRIVACY_URL = "https://styayur.github.io/Nickspeare/privacy-policy.html"
 
 

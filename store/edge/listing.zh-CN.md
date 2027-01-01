@@ -17,7 +17,7 @@ Nickspeare 是一款离线优先的浏览器扩展，从《亨利四世（上）
 
 ## 生成方式
 
-内置证据图谱记录对白中的词语、来源位置、说话者分组和文本证据。Nickspeare 使用多种组合策略生成名字，包括“市井到王冠”的混合、字符级 Markov 造词、引文拼接与古语造词。扩展在本机为候选名评分和排序。年份用来点出文学典故。若已发布的 alpha.2 压缩包在选择 **Coronation 1413** 后没有生成名字，请改选 Agincourt 1415、数字装饰或无后缀。
+内置证据图谱记录对白中的词语、来源位置、说话者分组和文本证据。Nickspeare 使用多种组合策略生成名字，包括“市井到王冠”的混合、字符级 Markov 造词、引文拼接与古语造词。扩展在本机为候选名评分和排序。年份用来点出文学典故。选择 Coronation 加上 1413，选择 Agincourt 加上 1415。如果不希望名字中含有数字，请选 No suffix。
 
 扩展不会声称生成名是历史上真实存在的人名，也不会访问网站、注册机构、社交平台或账号系统来检查用户名是否可用。它不会自动注册账号。
 
@@ -33,7 +33,7 @@ Nickspeare 是一款离线优先的浏览器扩展，从《亨利四世（上）
 
 ## 兼容性与限制
 
-Nickspeare 是面向 Chromium 内核浏览器与 Microsoft Edge 的 Manifest V3 扩展，已发布的 alpha.2 曾在 Chromium 和 Microsoft Edge 上测试。Firefox、页内自动建议徽标、iframe 扫描、closed shadow root 扫描、远端用户名可用性检测和自动提交表单不属于 v0.1.0-alpha 系列的范围。
+Nickspeare 是面向 Chromium 内核浏览器与 Microsoft Edge 的 Manifest V3 扩展。浏览器测试结果见 GitHub 预发布版附带的 `extension-acceptance.json`。Firefox、页内自动建议徽标、iframe 扫描、closed shadow root 扫描、远端用户名可用性检测和自动提交表单不属于 v0.1.0-alpha 系列的范围。
 
 本项目仍处于实验阶段。生成名是创意结果，不构成法律、商标或商业可用性意见；用于商业产品或公开身份前请自行判断并做必要检索。
 

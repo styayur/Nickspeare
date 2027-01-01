@@ -2,9 +2,9 @@
 
 从莎士比亚剧中的词语拼出一个昵称。遇到索引收录的词，点开来源就能查看人物和台词出处。你可以在网页上试写，也可以用浏览器扩展离线生成。
 
-[English](README.md) · [在线演示](https://styayur.github.io/Nickspeare/) · [Python v1.0.0](https://github.com/styayur/Nickspeare/releases/tag/v1.0.0) · [浏览器扩展预发布](https://github.com/styayur/Nickspeare/releases/tag/extension-v0.1.0-alpha.2)
+[English](README.md) · [在线演示](https://styayur.github.io/Nickspeare/) · [Python v1.0.0](https://github.com/styayur/Nickspeare/releases/tag/v1.0.0) · [浏览器扩展下载](https://github.com/styayur/Nickspeare/releases)
 
-**实验阶段。** Python 包和浏览器版已有自动化测试，尚未完成独立用户的长期试用验证。Python 源码版本为 1.1.0，最新正式版为 v1.0.0。浏览器扩展单独发布，当前预发布版为 0.1.0-alpha.2。
+**实验阶段。** Python 包和浏览器版已有自动化测试，尚未完成独立用户的长期试用验证。Python 源码版本为 1.1.0，最新正式版为 v1.0.0。浏览器扩展单独发布，当前源码对应 0.1.0-alpha.3，清单版本号为 0.1.2。
 
 ![实际运行的浏览器创作界面：生成昵称、生成设置和语料覆盖范围](docs/screenshot.png)
 
@@ -37,7 +37,7 @@ python -m http.server 8765 --bind 127.0.0.1 --directory docs
 
 ### 浏览器扩展（Chromium 与 Edge）
 
-从[扩展预发布](https://github.com/styayur/Nickspeare/releases/tag/extension-v0.1.0-alpha.2)下载 `nickspeare-extension-chromium-v0.1.0-alpha.2.zip` 和 `SHA256SUMS`。解压前请核对同名压缩包的 SHA-256 摘要，若不一致请停止安装。文件夹根目录应直接包含 `manifest.json`。
+在[发行列表](https://github.com/styayur/Nickspeare/releases)中选择最新发布的 **Browser Extension** 预发布版，下载该版本的 `nickspeare-extension-chromium-v<版本号>.zip` 和 `SHA256SUMS`。解压前请核对同名压缩包的 SHA-256 摘要，若不一致请停止安装。文件夹根目录应直接包含 `manifest.json`。
 
 1. 在 Chrome/Chromium 打开 `chrome://extensions`，或在 Microsoft Edge 打开 `edge://extensions`。
 2. 启用**开发者模式**。
@@ -46,7 +46,7 @@ python -m http.server 8765 --bind 127.0.0.1 --directory docs
 
 即使当前页面没有用户名字段，也可正常生成和复制；普通生成与复制无需网络。扩展只申请 `activeTab`、`scripting` 和 `storage`：页面访问发生在用户点击扩展之后，生成使用内置数据，偏好保存在 `chrome.storage.local`。选择 **Use on page** 后，扩展会读取字段标签，判断输入框是否为空。即使没有提交表单，网站也能立即读取填入的名字。详见[扩展说明](docs/EXTENSION.md)与[浏览器扩展隐私政策](https://styayur.github.io/Nickspeare/privacy-policy.html)。
 
-已发布的 alpha.2 压缩包中，选择 **Coronation 1413** 可能无法生成名字，**Data rights** 链接也指向了错误的目录。请改选其他日期，并在解压目录中打开 `licenses/DATA_SOURCES.md`。当前源码已修复这两处问题。
+已发布的 alpha.2 压缩包中，选择 **Coronation 1413** 可能无法生成名字，**Data rights** 链接也指向了错误的目录。请改选其他日期，并在解压目录中打开 `licenses/DATA_SOURCES.md`。alpha.3 源码已修复这两处问题，并保留原有的日期偏好。
 
 从源码构建时，请先安装 Node.js 20 及以上版本和 npm，再在仓库根目录运行以下命令。
 

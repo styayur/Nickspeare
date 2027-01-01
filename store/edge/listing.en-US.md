@@ -17,7 +17,7 @@ The extension opens as a compact composing room. Choose a seed, request four to 
 
 ## How generation works
 
-The bundled atlas records words from spoken dialogue, source locations, speaker groups, and attestations. Nickspeare combines those ingredients using several composition strategies: rogue-to-king blending, character-level Markov coinage, quote splicing, and archaic coinage. A local scoring pass ranks the results. A date is a literary allusion. In the published alpha.2 ZIP, choose Agincourt 1415, a numeric ornament or no suffix if Coronation 1413 produces no names.
+The bundled atlas records words from spoken dialogue, source locations, speaker groups, and attestations. Nickspeare combines those ingredients using several composition strategies: rogue-to-king blending, character-level Markov coinage, quote splicing, and archaic coinage. A local scoring pass ranks the results. A date is a literary allusion. Choose Coronation for 1413 or Agincourt for 1415. To exclude numbers, select No suffix.
 
 The extension does not claim that a generated name is historically attested as a person's name. It does not query websites, registries, social networks, or account systems to check whether a username is available. It does not register accounts automatically.
 
@@ -33,7 +33,7 @@ All generation assets are bundled. The production extension does not use a remot
 
 ## Compatibility and limitations
 
-Nickspeare is a Manifest V3 extension for Chromium-based browsers and Microsoft Edge. The release is tested in Chromium and Microsoft Edge. Firefox, automatic in-page suggestion badges, iframe scanning, closed shadow-root scanning, remote username availability checks, and automatic form submission are outside the v0.1.0-alpha series.
+Nickspeare is a Manifest V3 extension for Chromium-based browsers and Microsoft Edge. See the GitHub pre-release’s `extension-acceptance.json` for browser results. Firefox, automatic in-page suggestion badges, iframe scanning, closed shadow-root scanning, remote username availability checks, and automatic form submission are outside the v0.1.0-alpha series.
 
 The project is experimental. Generated names are creative outputs, not legal clearances or brand-availability advice. Use discretion before adopting a name for a commercial product or public identity.
 

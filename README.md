@@ -2,9 +2,9 @@
 
 Invent a nickname from Shakespeare’s words in the browser. For words in the index, follow the source links to explore the speakers and passages. You can also try the offline-first extension.
 
-[简体中文](README.zh-CN.md) · [Live demo](https://styayur.github.io/Nickspeare/) · [Python v1.0.0](https://github.com/styayur/Nickspeare/releases/tag/v1.0.0) · [Extension pre-release](https://github.com/styayur/Nickspeare/releases/tag/extension-v0.1.0-alpha.2)
+[简体中文](README.zh-CN.md) · [Live demo](https://styayur.github.io/Nickspeare/) · [Python v1.0.0](https://github.com/styayur/Nickspeare/releases/tag/v1.0.0) · [Extension downloads](https://github.com/styayur/Nickspeare/releases)
 
-**Stage: Experimental.** Python and browser workflows have automated checks; sustained independent user acceptance remains outstanding. Python source declares 1.1.0 while the latest published Python release is v1.0.0. The browser extension is independently versioned and pre-released as 0.1.0-alpha.2.
+**Stage: Experimental.** Python and browser workflows have automated checks; sustained independent user acceptance remains outstanding. Python source declares 1.1.0 while the latest published Python release is v1.0.0. The extension has a separate pre-release series. The current source targets 0.1.0-alpha.3 (manifest 0.1.2).
 
 ![Running browser composing room with a generated name, generation controls and corpus coverage](docs/screenshot.png)
 
@@ -37,7 +37,7 @@ The web app keeps current results in memory, without a saved-history store. Expo
 
 ### Browser extension (Chromium and Edge)
 
-Download `nickspeare-extension-chromium-v0.1.0-alpha.2.zip` and `SHA256SUMS` from the [extension pre-release](https://github.com/styayur/Nickspeare/releases/tag/extension-v0.1.0-alpha.2). Compare the ZIP’s SHA-256 digest against the matching entry before extracting it. Stop if they differ. The folder must contain `manifest.json` at its root.
+Open [Releases](https://github.com/styayur/Nickspeare/releases) and choose the newest published **Browser Extension** pre-release. Download its `nickspeare-extension-chromium-v<version>.zip` and `SHA256SUMS`. Compare the ZIP’s SHA-256 digest against the matching entry before extracting it. Stop if they differ. The folder must contain `manifest.json` at its root.
 
 1. Open `chrome://extensions` in Chrome/Chromium or `edge://extensions` in Microsoft Edge.
 2. Enable **Developer mode**.
@@ -46,7 +46,7 @@ Download `nickspeare-extension-chromium-v0.1.0-alpha.2.zip` and `SHA256SUMS` fro
 
 The popup works without a page field and without a network connection. It requests `activeTab`, `scripting` and `storage` only: page access occurs after the toolbar action, generation runs from bundled data, and preferences stay in `chrome.storage.local`. The extension reads field labels and checks whether a field is empty when you choose **Use on page**. The site can read an inserted name immediately, even before you submit a form. See [Extension details](docs/EXTENSION.md) and the [browser extension Privacy Policy](https://styayur.github.io/Nickspeare/privacy-policy.html).
 
-In the published alpha.2 ZIP, **Coronation 1413** can return no names and the **Data rights** link points to the wrong folder. Choose another date and open `licenses/DATA_SOURCES.md` in the extracted folder. The current source fixes both issues.
+In the published alpha.2 ZIP, **Coronation 1413** can return no names and the **Data rights** link points to the wrong folder. Choose another date and open `licenses/DATA_SOURCES.md` in the extracted folder. The alpha.3 source fixes both issues and preserves your existing date preference.
 
 To build the unpacked extension from a checkout, use Node.js 20+ and npm in the repository root.
 

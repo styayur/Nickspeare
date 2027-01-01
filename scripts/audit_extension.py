@@ -63,7 +63,7 @@ def audit(root: Path) -> dict:
         }
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     check(checks, "manifestV3", manifest.get("manifest_version") == 3, "Manifest V3 is required.", blockers)
-    check(checks, "version", manifest.get("version") == "0.1.1" and manifest.get("version_name") == "0.1.0-alpha.2", "Extension version identity is 0.1.1 / 0.1.0-alpha.2.", blockers)
+    check(checks, "version", manifest.get("version") == "0.1.2" and manifest.get("version_name") == "0.1.0-alpha.3", "Extension version identity is 0.1.2 / 0.1.0-alpha.3.", blockers)
     default_locale = manifest.get("default_locale")
     locale_files = [root / "_locales" / "en" / "messages.json", root / "_locales" / "zh_CN" / "messages.json"]
     locale_messages = {}

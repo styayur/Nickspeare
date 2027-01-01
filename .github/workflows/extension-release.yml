@@ -35,11 +35,12 @@ jobs:
         run: |
           python - <<'PY'
           import json
+          import os
           from pathlib import Path
           manifest = json.loads(Path('extension/manifest.json').read_text())
-          assert manifest['version'] == '0.1.1'
-          assert manifest['version_name'] == '0.1.0-alpha.2'
-          assert '${{ github.ref_name }}' == 'extension-v0.1.0-alpha.2'
+          assert manifest['version'] == '0.1.2'
+          assert manifest['version_name'] == '0.1.0-alpha.3'
+          assert os.environ['GITHUB_REF_NAME'] == 'extension-v0.1.0-alpha.3'
           PY
       - run: npm ci
       - run: python -m pip install -e '.[dev]'
@@ -80,7 +81,7 @@ jobs:
             artifacts/extension-audit.json
             artifacts/extension-package.json
             artifacts/extension-chromium.json
-            artifacts/nickspeare-extension-chromium-v0.1.0-alpha.2.zip
+            artifacts/nickspeare-extension-chromium-v0.1.0-alpha.3.zip
             artifacts/screenshots
 
   edge:
@@ -108,7 +109,7 @@ jobs:
       - name: Extract release ZIP
         shell: pwsh
         run: |
-          $zip = Get-ChildItem -LiteralPath chromium-evidence -Filter 'nickspeare-extension-chromium-v0.1.0-alpha.2.zip' | Select-Object -First 1
+          $zip = Get-ChildItem -LiteralPath chromium-evidence -Filter 'nickspeare-extension-chromium-v0.1.0-alpha.3.zip' | Select-Object -First 1
           if (-not $zip) { throw 'Release ZIP was not downloaded' }
           Expand-Archive -LiteralPath $zip.FullName -DestinationPath artifacts/extension-unpacked -Force
       - run: npm run build:extension:test
@@ -154,9 +155,7 @@ jobs:
             --edge artifacts/extension-edge.json \
             --audit artifacts/extension-audit.json \
             --package artifacts/extension-package.json \
-            --exact-checks artifacts/exact-checks.json \
-            --governance-status PASS \
-            --governance-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions"
+            --exact-checks artifacts/exact-checks.json
           python scripts/render_release_notes.py
       - name: Verify release assets
         shell: bash
@@ -206,12 +205,12 @@ jobs:
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # pinned reviewed release action
         with:
           tag_name: ${{ github.ref_name }}
-          name: Nickspeare Browser Extension v0.1.0-alpha.2
+          name: Nickspeare Browser Extension v0.1.0-alpha.3
           prerelease: true
           make_latest: false
           body_path: artifacts/release-notes.md
           fail_on_unmatched_files: true
           files: |
-            artifacts/nickspeare-extension-chromium-v0.1.0-alpha.2.zip
+            artifacts/nickspeare-extension-chromium-v0.1.0-alpha.3.zip
             artifacts/SHA256SUMS
             artifacts/extension-acceptance.json

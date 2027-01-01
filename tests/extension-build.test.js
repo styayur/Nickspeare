@@ -19,8 +19,8 @@ test("extension build is standalone, versioned and permission-minimal", () => {
   const output = path.join(root, "dist", "extension");
   const manifest = JSON.parse(readFileSync(path.join(output, "manifest.json"), "utf8"));
   assert.equal(manifest.manifest_version, 3);
-  assert.equal(manifest.version, "0.1.1");
-  assert.equal(manifest.version_name, "0.1.0-alpha.2");
+  assert.equal(manifest.version, "0.1.2");
+  assert.equal(manifest.version_name, "0.1.0-alpha.3");
   assert.equal(manifest.default_locale, "en");
   assert.equal(manifest.name, "__MSG_extensionName__");
   assert.equal(manifest.description, "__MSG_extensionDescription__");

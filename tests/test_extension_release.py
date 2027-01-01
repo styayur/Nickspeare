@@ -3,6 +3,7 @@ import json
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,8 +27,8 @@ class ExtensionReleaseTests(unittest.TestCase):
             "name": "__MSG_extensionName__",
             "description": "__MSG_extensionDescription__",
             "default_locale": "en",
-            "version": "0.1.1",
-            "version_name": "0.1.0-alpha.2",
+            "version": "0.1.2",
+            "version_name": "0.1.0-alpha.3",
             "permissions": ["activeTab", "scripting", "storage"],
             "action": {"default_popup": "popup.html"},
             "background": {"service_worker": "service-worker.js"},
@@ -108,6 +109,45 @@ class ExtensionReleaseTests(unittest.TestCase):
         failed = collect_exact_checks.latest_runs([check(name) for name in names[:-1]] + [check(names[-1], conclusion="failure")])
         self.assertEqual(collect_exact_checks.summarize_codeql(failed)["status"], "FAIL")
 
+    def test_edge_evidence_uses_edge_version_and_requires_coronation(self):
+        with tempfile.TemporaryDirectory(dir=ROOT) as folder:
+            path = Path(folder) / "report.json"
+            checks = {name: {"status": "PASS"} for name in generate_extension_acceptance.REQUIRED_BROWSER_CHECKS}
+            report = {"status": "PASS", "browser": "msedge", "checks": checks,
+                      "userAgent": "Mozilla/5.0 Chrome/156.0.0.0 Safari/537.36 Edg/157.0.0.0"}
+            path.write_text(json.dumps(report))
+            result = generate_extension_acceptance.browser_result(path)
+            self.assertEqual(result["version"], "157.0.0.0")
+            self.assertEqual(result["status"], "PASS")
+            del checks["coronation"]
+            path.write_text(json.dumps(report))
+            self.assertEqual(generate_extension_acceptance.browser_result(path)["status"], "FAIL")
+
+    def test_exact_governance_requires_native_extension_check_on_this_commit(self):
+        root = self.fixture()
+        report = root / "checks.json"
+        args = SimpleNamespace(exact_checks=report, commit="a" * 40, codeql_url="")
+        extension = {"source": "github-actions", "status": "PASS", "url": "https://example.test/run"}
+        evidence = {"repo": "styayur/Nickspeare", "sha": args.commit, "status": "PASS",
+                    "checks": {"extension": extension}}
+        report.write_text(json.dumps(evidence))
+        generate_extension_acceptance.apply_exact_checks(args)
+        self.assertEqual(args.governance_status, "PASS")
+        for update in ({"sha": "b" * 40}, {"status": "FAIL"}, {"checks": {}},
+                       {"repo": "example/other"}, {"checks": {"extension": {**extension, "source": "other"}}}):
+            with self.subTest(update=update):
+                report.write_text(json.dumps({**evidence, **update}))
+                generate_extension_acceptance.apply_exact_checks(args)
+                self.assertEqual(args.governance_status, "FAIL")
+
+    def test_newer_failed_codeql_run_does_not_reuse_old_success(self):
+        old = {"name": "CodeQL", "started_at": "2026-11-08T12:00:00Z", "status": "completed",
+               "conclusion": "success", "app": {"slug": "github-advanced-security"}}
+        new = {**old, "started_at": "2026-11-08T13:00:00Z", "conclusion": "failure"}
+        for runs in ([old, new], [new, old]):
+            self.assertEqual(collect_exact_checks.summarize_codeql(
+                collect_exact_checks.latest_runs(runs))["status"], "FAIL")
+
     def test_release_workflow_is_tag_scoped_prerelease_and_non_overwriting(self):
         workflow = (ROOT / ".github" / "workflows" / "extension-release.yml").read_text(encoding="utf-8")
         self.assertIn("tags: ['extension-v*.*.*']", workflow)
@@ -115,11 +155,12 @@ class ExtensionReleaseTests(unittest.TestCase):
         self.assertIn("make_latest: false", workflow)
         self.assertIn("Refuse to overwrite an existing release", workflow)
         self.assertIn("collect_exact_checks.py", workflow)
+        self.assertNotIn("--governance-status PASS", workflow)
         self.assertIn("extension-acceptance.json", workflow)
         self.assertNotIn("permissions: write-all", workflow)
 
     def test_release_checks_require_native_evidence_without_retired_scanner(self):
-        names = ("build", "browser", "python (3.9)", "python (3.12)", "python (3.14)", "CodeQL")
+        names = ("build", "browser", "extension", "python (3.9)", "python (3.12)", "python (3.14)", "CodeQL")
         complete = {name: {
             "name": name, "status": "completed", "conclusion": "success",
             "app": {"slug": "github-actions"},
