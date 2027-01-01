@@ -27,7 +27,7 @@ Small refactors, focused dependency replacements, tests and documentation improv
 Use observed commands only:
 
 ```sh
-python -m pytest -q
+python -m unittest discover -s tests -v
 ```
 
 Browser extension work also requires the real Chromium/Edge suite and the fail-closed audit/package checks documented in `docs/EXTENSION.md`. Authoritative CI entrypoints:
