@@ -13,7 +13,7 @@ For browser checks, install Chromium with `python -m playwright install chromium
 serve `docs` with `python -m http.server 8765 --bind 127.0.0.1 --directory docs`, and run
 `python scripts/check_browser.py` in a second terminal.
 
-For source changes, first fetch the corpus with `python -m nickspeare data`.
+To rebuild the evidence atlas, first fetch the corpus with `python -m nickspeare data`.
 Run `python scripts/build_features.py` followed by `python scripts/build_atlas.py`.
 Commit both atlas copies and review source hashes, cohort counts and evidence
 changes. Do not fabricate speaker attributions or label generated words as quotes.
@@ -24,7 +24,8 @@ R users can run `source('R/setup.R')` in RStudio, then
 of packaged data until it has been compared with the Python build. Update
 `nickspeare/data/extraction.json` when changing Python exclusions or cohorts.
 
-Bug reports should include engine/version, seed, rule, suffix and exported JSON.
+For generation bugs, include the engine/version, seed, rule and suffix. Share only
+a redacted example if the exported JSON contains private details.
 New algorithms should include deterministic regression tests and document their
 limits. Browser and Python seeds are intentionally engine-specific.
 
@@ -38,7 +39,8 @@ npm run audit:extension
 npm run package:extension
 ```
 
-Run the extension suite under `xvfb-run -a` on Linux. On Windows, verify actual
+Install Chromium as above. On Linux run `xvfb-run -a npm run test:extension`
+in place of `npm run test:extension`. On Windows, verify actual
 Edge with `python scripts/test_extension.py --browser msedge`. The production
 manifest must not gain permanent host permissions, automatically injected
 content scripts, remote code, telemetry or access to password/email/OTP/payment

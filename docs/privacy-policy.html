@@ -30,7 +30,7 @@
   <header><a class="wordmark" href="./">Nickspeare<span>✳</span></a></header>
   <main>
     <p class="eyebrow">Browser extension privacy policy</p>
-    <h1>Your words stay<br>on your device.</h1>
+    <h1>Names are generated<br>on your device.</h1>
     <p class="lede">This policy describes the Manifest V3 Nickspeare browser extension for Chromium and Microsoft Edge.</p>
     <p><strong>Effective date:</strong> 8 November 2026</p>
 
@@ -39,7 +39,7 @@
 
     <h2>Information handled locally</h2>
     <ul>
-      <li><strong>Preferences:</strong> generation rule, letter case, suffix, candidate count, length limits, reserved words, forbidden prefixes or suffixes, and seed are stored in <code>chrome.storage.local</code> under the versioned key <code>nickspeare.preferences.v1</code>.</li>
+      <li><strong>Preferences:</strong> generation rule, letter case, suffix, candidate count, length limits, reserved words, forbidden prefixes or suffixes, and seed are stored in <code>chrome.storage.local</code> under the versioned key <code>nickspeare.preferences.v1</code>. Keep personal or sensitive information out of the word lists.</li>
       <li><strong>Field descriptors:</strong> when the user requests page-field detection, the extension temporarily reads limited editable-field metadata such as element type, labels, accessible names, autocomplete hints, visibility, form context and whether the field is empty. These descriptors are used to present a field chooser and are kept in memory. Their values are not used to create a profile.</li>
       <li><strong>Generated names:</strong> candidates remain in the popup until replaced or closed. The extension does not maintain a remote or cloud history.</li>
     </ul>
@@ -59,7 +59,8 @@
     <p>The production extension requests no permanent or optional host permissions and does not run an always-on content script.</p>
 
     <h2>Retention and deletion</h2>
-    <p>Preferences remain in the browser profile until the extension is removed or the browser profile is deleted. To clear them, open <code>edge://extensions</code> or <code>chrome://extensions</code>, remove Nickspeare, and reinstall it if desired. Removing the extension deletes its local extension storage. Generated names and temporary field descriptors are not retained after the popup closes.</p>
+    <p>Preferences remain in the browser profile until the extension is removed or the browser profile is deleted. To clear them, open <code>edge://extensions</code> or <code>chrome://extensions</code>, remove Nickspeare, and reinstall it if desired. Removing the extension deletes its local extension storage. The popup discards its candidates and field descriptions when it closes. The page bridge keeps references to candidate fields in memory until the next scan or page unload.</p>
+    <p>A copied name may remain on the clipboard. A site can read an inserted name immediately and may process it under its own privacy policy, even if you never submit the form.</p>
 
     <h2>Data sharing and sale</h2>
     <p>Nickspeare does not sell, rent, share or transmit personal data. There is no analytics, telemetry, advertising, account system, cloud sync or developer-operated backend.</p>
@@ -75,7 +76,7 @@
     Security or privacy reports: <a href="https://github.com/styayur/Nickspeare/security/advisories/new">GitHub private vulnerability reporting</a>.</p>
 
     <h2>Changes</h2>
-    <p>Material policy changes will be published on this page and in the repository before a corresponding extension release. This page is the public Privacy Policy URL used by the Microsoft Edge Add-ons listing.</p>
+    <p>Material policy changes will be published on this page and in the repository before a corresponding extension release. The Microsoft Edge Add-ons submission draft links to this page.</p>
 
     <footer>Nickspeare ✳ Made of words, not magic. · <a href="https://github.com/styayur/Nickspeare">Source</a></footer>
   </main>

@@ -1,10 +1,10 @@
 # Nickspeare
 
-从莎士比亚剧中的词语拼出一个昵称。点开词源，看看是谁在剧中的哪一处说了这个词。可以在网页上试写，也可以试用支持离线使用的浏览器扩展。
+从莎士比亚剧中的词语拼出一个昵称。遇到索引收录的词，点开来源就能查看人物和台词出处。你可以在网页上试写，也可以用浏览器扩展离线生成。
 
 [English](README.md) · [在线演示](https://styayur.github.io/Nickspeare/) · [Python v1.0.0](https://github.com/styayur/Nickspeare/releases/tag/v1.0.0) · [浏览器扩展预发布](https://github.com/styayur/Nickspeare/releases/tag/extension-v0.1.0-alpha.2)
 
-**阶段：Experimental。** Python 与浏览器流程已有自动检查，持续性的独立用户验收仍待完成。Python 源码声明版本为 1.1.0，最新正式发布为 v1.0.0；浏览器扩展独立版本化，以 0.1.0-alpha.2 预发布。
+**实验阶段。** Python 包和浏览器版已有自动化测试，尚未完成独立用户的长期试用验证。Python 源码版本为 1.1.0，最新正式版为 v1.0.0。浏览器扩展单独发布，当前预发布版为 0.1.0-alpha.2。
 
 ![实际运行的浏览器创作界面：生成昵称、生成设置和语料覆盖范围](docs/screenshot.png)
 
@@ -14,8 +14,8 @@
 - 证据索引涵盖《亨利四世（上）》《亨利四世（下）》和《亨利五世》的 195 个词，保留来源哈希与 XML 标识。
 - 比较排序后的融合词和字符 Markov 候选；带种子的记录可在同一引擎与版本内复现。
 - 网页创作界面在本地生成，不需要生成 API 或密钥，可检查四步构词过程、选择候选、分享重放设置并导出 JSON。
-- Manifest V3 扩展可在紧凑 Popup 中本地生成 4–6 个用户名，应用长度与字符规则、记忆本地偏好、复制用户名，并填入用户明确选择的当前页面用户名字段。
-- 字段填入排除密码、邮箱、OTP 与支付类字段，保护非空文本，且绝不自动提交表单。正式构建不申请永久站点权限。
+- Manifest V3 扩展在本机生成用户名。每次可选择生成 4–6 个，筛选条件严格时可能更少。弹窗会记住长度和字符偏好。你可以复制名字，也可以选定当前网页上的输入框再填入。
+- 扩展会排除识别出的密码、邮箱、一次性验证码和支付字段。替换已有文字需要确认。扩展不会自动提交表单，也不申请永久站点权限。
 
 证据支持词汇材料的来源，不证明新昵称曾出现在原文中。评分与编辑选择见[方法说明](docs/METHODOLOGY.md)。
 
@@ -37,16 +37,18 @@ python -m http.server 8765 --bind 127.0.0.1 --directory docs
 
 ### 浏览器扩展（Chromium 与 Edge）
 
-从[扩展预发布](https://github.com/styayur/Nickspeare/releases/tag/extension-v0.1.0-alpha.2)下载 `nickspeare-extension-chromium-v0.1.0-alpha.2.zip` 并解压。文件夹根目录应直接包含 `manifest.json`。
+从[扩展预发布](https://github.com/styayur/Nickspeare/releases/tag/extension-v0.1.0-alpha.2)下载 `nickspeare-extension-chromium-v0.1.0-alpha.2.zip` 和 `SHA256SUMS`。解压前请核对同名压缩包的 SHA-256 摘要，若不一致请停止安装。文件夹根目录应直接包含 `manifest.json`。
 
 1. 在 Chrome/Chromium 打开 `chrome://extensions`，或在 Microsoft Edge 打开 `edge://extensions`。
 2. 启用**开发者模式**。
 3. 点击**加载已解压的扩展程序**，选择解压后的文件夹。
-4. 打开工具栏中的 Nickspeare Popup，生成名字后可复制候选，或点击 **Use on page** 明确选择要填入的字段。
+4. 打开工具栏中的 Nickspeare 弹窗，生成名字后可复制候选，或点击 **Use on page** 明确选择要填入的字段。
 
-即使当前页面没有用户名字段，也可正常生成和复制；普通生成与复制无需网络。扩展只申请 `activeTab`、`scripting` 和 `storage`：页面访问发生在用户点击扩展之后，生成使用内置数据，偏好保存在 `chrome.storage.local`。不收集、不上传页面内容、账户信息或浏览历史。详见[扩展说明](docs/EXTENSION.md)与[浏览器扩展隐私政策](https://styayur.github.io/Nickspeare/privacy-policy.html)。
+即使当前页面没有用户名字段，也可正常生成和复制；普通生成与复制无需网络。扩展只申请 `activeTab`、`scripting` 和 `storage`：页面访问发生在用户点击扩展之后，生成使用内置数据，偏好保存在 `chrome.storage.local`。选择 **Use on page** 后，扩展会读取字段标签，判断输入框是否为空。即使没有提交表单，网站也能立即读取填入的名字。详见[扩展说明](docs/EXTENSION.md)与[浏览器扩展隐私政策](https://styayur.github.io/Nickspeare/privacy-policy.html)。
 
-从源码构建可加载版本：
+已发布的 alpha.2 压缩包中，选择 **Coronation 1413** 可能无法生成名字，**Data rights** 链接也指向了错误的目录。请改选其他日期，并在解压目录中打开 `licenses/DATA_SOURCES.md`。当前源码已修复这两处问题。
+
+从源码构建时，请先安装 Node.js 20 及以上版本和 npm，再在仓库根目录运行以下命令。
 
 ```sh
 npm ci
@@ -98,7 +100,7 @@ python -m pip install ./nickspeare-1.0.0-py3-none-any.whl
 
 ## 贡献
 
-阅读 [CONTRIBUTING.md](CONTRIBUTING.md)和[开发说明](docs/DEVELOPMENT.md)。问题报告应包含引擎与版本、种子、规则、后缀和导出记录。可复现问题提交 [Issue](https://github.com/styayur/Nickspeare/issues)，漏洞按 [SECURITY.md](SECURITY.md) 报告。新增语料证据需要审核哈希和署名。
+阅读 [CONTRIBUTING.md](CONTRIBUTING.md)和[开发说明](docs/DEVELOPMENT.md)。报告生成问题时，请提供引擎名称、版本、种子、规则和后缀。分享导出记录前请先移除私人信息。可复现问题提交 [Issue](https://github.com/styayur/Nickspeare/issues)，漏洞按 [SECURITY.md](SECURITY.md) 报告。新增语料证据需要审核哈希和署名。
 
 ## 许可证
 

@@ -33,6 +33,7 @@ python -m unittest discover -s tests -v
 Browser extension work also requires the real Chromium/Edge suite and the fail-closed audit/package checks documented in `docs/EXTENSION.md`. Authoritative CI entrypoints:
 - `.github/workflows/ci.yml` — Verify
 - `.github/workflows/release.yml` — Release Python package
+- `.github/workflows/extension-release.yml` — Verify and release the browser extension
 
 Platform-specific, real-device, signing, paid-provider and Windows-native tests must run on their appropriate runners. A Linux Codespace result is not evidence for those tests.
 

@@ -145,6 +145,11 @@ def check_popup_and_permission_denial(playwright, browser_name: str, base_url: s
             report["userAgent"] = page.evaluate("navigator.userAgent")
             assert page.locator("#candidates .candidate").count() == 5
             assert "5 names composed locally" in page.locator("#status").inner_text()
+            assert page.locator(".alpha").inner_text() == manifest["version_name"]
+            data_rights = page.get_by_role("link", name="Data rights")
+            resolved = data_rights.evaluate("link => link.href")
+            assert resolved == f"chrome-extension://{extension_id}/licenses/DATA_SOURCES.md"
+            assert extension_root.joinpath("licenses", "DATA_SOURCES.md").is_file()
             mark(report, "popupGeneration", "PASS", "5 seeded candidates rendered")
             screenshot(report, page, screenshots / f"{browser_name}-popup.png")
 

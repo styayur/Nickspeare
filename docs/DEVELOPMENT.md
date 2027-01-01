@@ -12,7 +12,7 @@ python scripts/build_features.py
 python scripts/build_atlas.py
 ```
 
-This fetches source texts and rebuilds features and the Python/browser atlas from cached Folger XML for `1H4`, `2H4` and `H5`. Full texts stay in ignored `.cache/`. The source manifest pins input bytes with SHA-256; missing source files fail the build. Review changes to both atlas copies, source hashes, cohort counts and exclusions before committing.
+The download command caches Tiny Shakespeare, Gutenberg and the full Folger set under `.cache/corpus/`. The two builders read only the Folger XML for `1H4`, `2H4` and `H5`. Missing XML files stop the build. The atlas builder records each file's SHA-256 digest without comparing it to the previous edition. Before committing, compare the `sources` entries with the previous atlas, investigate any changed hashes, and check both copies, cohort counts and exclusions.
 
 The published index has 195 words across three plays. Supplemental `--corpus PATH` inputs train the word Markov model from Folger XML or line-oriented text; they do not silently extend the source-evidence index. Word Markov otherwise trains on individual quotes. Adding a play follows the [corpus extension workflow](corpus-extension.md), including source rights and acceptance rules.
 
@@ -44,14 +44,15 @@ The R pass uses shared exclusions and speaker cohorts and the same add-half smoo
 | `docs/` | Static UI, browser engine mirror, extension notes and shared atlas |
 | `tests/` | Python, JavaScript, extension-policy and browser-fixture regression tests |
 
-Keep code and data rights distinct: [Sources and rights](../DATA_SOURCES.md) records the Folger edition and optional inputs. Follow [Contributing](../CONTRIBUTING.md) and [Security](../SECURITY.md). Release maintainers use the [release workflow](../.github/workflows/release.yml); a source version change alone does not publish a package.
+Keep code and data rights distinct: [Sources and rights](../DATA_SOURCES.md) records the Folger edition and optional inputs. Follow [Contributing](../CONTRIBUTING.md) and [Security](../SECURITY.md). Release maintainers use the [release workflow](../.github/workflows/release.yml); a source version change alone does not publish a package. The [extension workflow](../.github/workflows/extension-release.yml) checks a separate tag, ZIP and browser results.
+
 ## Browser core
 
 The browser engine is canonical in `packages/core/engine.js`; `docs/engine.js` is a byte-identical mirror so the existing Pages server can stay rooted at `docs/`. After changing the engine, run `npm run sync:core` and `npm test`. Username policy and preference migration live beside it in `packages/core/`. The extension build copies this shared core rather than maintaining a second naming implementation.
 
 ## Browser extension
 
-The release build is assembled with `npm ci && npm run build:extension`; the runtime is `dist/extension`, and `dist/extension-test` is a loopback-only test build that never ships. Use `npm run test:extension` for the real Chromium suite. On Windows add `python scripts/test_extension.py --browser msedge` for actual Edge coverage. Linux extension tests require a headed browser session under `xvfb-run -a`.
+The release build is assembled with `npm ci && npm run build:extension`; the runtime is `dist/extension`, and `dist/extension-test` is a loopback-only test build that never ships. After installing the Python development dependencies and running `python -m playwright install chromium`, use `npm run test:extension` for the Chromium suite. On Windows add `python scripts/test_extension.py --browser msedge` for actual Edge coverage. Linux extension tests require a headed browser session under `xvfb-run -a`.
 
 Every extension change must preserve the production permission set (`activeTab`, `scripting`, `storage`), the absence of permanent host permissions, the on-demand content-script injection boundary, sensitive-field exclusions, non-empty protection and no-auto-submit behavior. Run `npm run test:coverage`, `npm run audit:extension` and `npm run package:extension` before release. See [Browser extension](EXTENSION.md) for architecture and limitations.
 
